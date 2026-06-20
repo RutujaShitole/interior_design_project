@@ -1,0 +1,9 @@
+Interior Frontend/node_modules/
+Interior Backend/node_modules/
+
+Interior Frontend/.env
+Interior Backend/.env
+
+build/
+dist/
+*.tsbuildinfo

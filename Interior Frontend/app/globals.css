@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-hex: #15221F;
+  --background-hex: #F7F6F3;
+}
+
+body {
+  color: var(--foreground-hex);
+  background-color: var(--background-hex);
+  overflow-x: hidden;
+  font-family: var(--font-inter), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom premium scrollbar matching Travertine and Bronze */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F7F6F3;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #DFDCD5;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B39A74;
+}
+
+/* Text Selection */
+::selection {
+  background: #DFDCD5;
+  color: #15221F;
+}
+
+/* Luxury Glassmorphism Utilities */
+.glass-nav {
+  background: rgba(247, 246, 243, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(223, 220, 213, 0.35);
+}
+
+.glass-card {
+  background: rgba(247, 246, 243, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(223, 220, 213, 0.3);
+}
+
+.glass-card-dark {
+  background: rgba(21, 34, 31, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(179, 154, 116, 0.15);
+}
+
+/* Editorial layout styles */
+.editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+/* Architectural Lines */
+.arch-line-v {
+  width: 1px;
+  background: linear-gradient(to bottom, rgba(179, 154, 116, 0) 0%, rgba(179, 154, 116, 0.35) 50%, rgba(179, 154, 116, 0) 100%);
+}
+
+.arch-line-h {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(to right, rgba(179, 154, 116, 0) 0%, rgba(179, 154, 116, 0.35) 50%, rgba(179, 154, 116, 0) 100%);
+}
+
+/* Golden/Bronze hover underline */
+.hover-gold-link {
+  position: relative;
+}
+
+.hover-gold-link::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 1px;
+  bottom: -4px;
+  left: 0;
+  background-color: #B39A74;
+  transform-origin: bottom right;
+  transition: transform 0.4s ease-out;
+}
+
+.hover-gold-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+/* Hide default input numbers controls */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+/* Hide scrollbar utility */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Infinite Marquee Animation */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 25s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Premium Gradient Buttons Style */
+button.bg-charcoal,
+a.bg-charcoal {
+  background-image: linear-gradient(135deg, #15221F 0%, #2F4A45 50%, #6B6B65 100%) !important;
+  background-color: transparent !important;
+}
+
+button.bg-charcoal:hover,
+a.bg-charcoal:hover {
+  background-image: none !important;
+  background-color: #B39A74 !important;
+  color: #15221F !important;
+}
